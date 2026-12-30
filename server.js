@@ -1,4 +1,5 @@
 const express=require('express');
+const path=require('node:path');
 const bookRoutes=require('./routes/bookRoutes');
 const logger=require('./middleware/logger');
 
@@ -11,6 +12,7 @@ app.get('/', (req, res) => {
   res.send("Welcome to the Book Server!!!");
 });
 
+app.use(express.static(path.join(__dirname, 'public')));
 app.use('/books', bookRoutes);
 
 app.listen(3000, () => {
