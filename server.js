@@ -3,6 +3,8 @@ const bookRoutes=require('./routes/bookRoutes');
 
 const app=express();
 
+app.use(express.json());
+
 app.get('/', (req, res) => {
   res.send("Welcome to the Book Server!!!");
 });
