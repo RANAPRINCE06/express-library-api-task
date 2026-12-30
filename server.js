@@ -1,8 +1,10 @@
 const express=require('express');
 const bookRoutes=require('./routes/bookRoutes');
+const logger=require('./middleware/logger');
 
 const app=express();
 
+app.use(logger);
 app.use(express.json());
 
 app.get('/', (req, res) => {
