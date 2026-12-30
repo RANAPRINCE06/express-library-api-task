@@ -1,9 +1,13 @@
-const express = require('express');
-const app = express();
+const express=require('express');
+const bookRoutes=require('./routes/bookRoutes');
+
+const app=express();
 
 app.get('/', (req, res) => {
   res.send("Welcome to the Book Server!!!");
 });
+
+app.use('/books', bookRoutes);
 
 app.listen(3000, () => {
   console.log('Server is running....!!!');
